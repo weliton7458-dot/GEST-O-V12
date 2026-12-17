@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WKB Sistemas | Conectividade &amp; Seguran�a High-Tech</title>
+  <meta name="description" content="WKB Sistemas e Tecnologia: infraestrutura de redes, TI, monitoramento, energia solar e conectividade de alta performance.">
+  <title>WKB Sistemas e Tecnologia | Conectividade &amp; Segurança High-Tech</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- TELA INICIAL OVERLAY (Removida ap�s o carregamento) -->
+  <!-- TELA INICIAL OVERLAY (Removida após o carregamento) -->
   <div id="introOverlay" class="intro-overlay">
     <div class="glass-card intro-box">
       <div class="intro-header">
@@ -17,11 +18,11 @@
         <span class="status-pulse"></span>
       </div>
       <p class="intro-title"><i class="fa-solid fa-server"></i> CONECTANDO AO SERVIDOR...</p>
-      
+
       <div class="intro-stats">
         <div class="stat-line"><span>STATUS DA REDE:</span> <strong style="color: #00e5ff;">ONLINE</strong></div>
-        <div class="stat-line"><span>LAT&Ecirc;NCIA:</span> <strong id="pingVal">12 ms</strong></div>
-        <div class="stat-line"><span>SEGURAN&Ccedil;A:</span> <strong style="color: #25d366;">CRIPTOGRAFADO</strong></div>
+        <div class="stat-line"><span>LATÊNCIA:</span> <strong id="pingVal">12 ms</strong></div>
+        <div class="stat-line"><span>SEGURANÇA:</span> <strong style="color: #25d366;">CRIPTOGRAFADO</strong></div>
       </div>
 
       <div class="progress-bar-container">
@@ -36,7 +37,7 @@
     <div class="container nav-container">
       <a href="#" class="brand-logo">
         <span class="logo-wkb">WKB</span>
-        <span class="logo-sub">SISTEMAS &amp; TELECOM</span>
+        <span class="logo-sub">SISTEMAS E TECNOLOGIA</span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
@@ -46,8 +47,8 @@
       <nav class="nav-menu" id="navMenu">
         <ul class="nav-links">
           <li><a href="./planos/index.html"><i class="fa-solid fa-box-archive"></i> Planos</a></li>
-          <li><a href="./servicos/index.html"><i class="fa-solid fa-microchip"></i> Servicos</a></li>
-          <li><a href="#sobre"><i class="fa-solid fa-building"></i> Sobre Nos</a></li>
+          <li><a href="./servicos/index.html"><i class="fa-solid fa-microchip"></i> Serviços</a></li>
+          <li><a href="#sobre"><i class="fa-solid fa-building"></i> Sobre Nós</a></li>
           <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-gauge-high"></i> SpeedTest</a></li>
           <li><a href="https://wkbtelecom.centralassinante.com.br/" target="_blank" rel="noopener noreferrer" class="link-destaque"><i class="fa-solid fa-user-shield"></i> Central do Cliente</a></li>
         </ul>
@@ -57,24 +58,73 @@
 
   <section class="hero">
     <div class="container hero-container">
-      
+
       <div class="badge-cyber">
         <i class="fa-solid fa-shield-halved"></i> TECNOLOGIA HIGH-TECH &amp; CONECTIVIDADE
       </div>
 
       <div class="hero-logo-wrapper">
-        <img src="logo.png" alt="WKB Logo" class="hero-logo-img">
+        <img src="logo.png" alt="WKB Sistemas e Tecnologia Logo" class="hero-logo-img">
       </div>
 
       <h1 class="hero-title">Infraestrutura, TI &amp; Monitoramento</h1>
 
       <p class="hero-tagline">
-        Conectando sua empresa ao futuro com m&aacute;xima velocidade, seguran&ccedil;a em dados e monitoramento inteligente.
+        Conectando sua empresa ao futuro com máxima velocidade, segurança em dados e monitoramento inteligente.
       </p>
 
       <p class="hero-description">
-        Solu&ccedil;&otilde;es integradas de telecomunica&ccedil;&otilde;es, redes de alta performance, projetos de energia solar e sistemas customizados.
+        Soluções integradas de telecomunicações, redes de alta performance, projetos de energia solar e sistemas customizados.
       </p>
+
+      <!-- PAINEL DE TELEMETRIA, REDE E CLIMA REGIONAL -->
+      <div class="glass-card telemetry-panel" id="telemetryPanel" style="margin: 24px auto; padding: 20px; max-width: 960px; text-align: left;">
+        <div class="telemetry-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <strong style="color: #00e5ff;"><i class="fa-solid fa-satellite-dish"></i> TELEMETRIA DE REDE &amp; AMBIENTE</strong>
+            <div id="locationLabel" style="font-size: 0.9rem; opacity: 0.85;">Obtendo localização da região...</div>
+          </div>
+          <button type="button" id="btnRefreshTelemetry" class="btn-cyber" style="padding: 8px 14px; font-size: 0.85rem;">
+            <i class="fa-solid fa-location-crosshairs"></i> Atualizar Região
+          </button>
+        </div>
+
+        <div class="telemetry-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-network-wired"></i> SEU IP</div>
+            <div id="userIp" style="font-weight: 700; color: #00e5ff; margin-top: 4px;">Carregando...</div>
+          </div>
+
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-bolt"></i> PING</div>
+            <div id="livePing" style="font-weight: 700; color: #25d366; margin-top: 4px;">Medindo...</div>
+          </div>
+
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-clock"></i> DATA E HORA</div>
+            <div id="liveDateTime" style="font-weight: 700; margin-top: 4px;">--/--/---- --:--:--</div>
+          </div>
+
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-temperature-three-quarters"></i> TEMPERATURA</div>
+            <div id="weatherTemp" style="font-weight: 700; color: #00e5ff; margin-top: 4px;">-- °C</div>
+          </div>
+
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-droplet"></i> UMIDADE</div>
+            <div id="weatherHumidity" style="font-weight: 700; margin-top: 4px;">--%</div>
+          </div>
+
+          <div class="stat-box" style="padding: 12px;">
+            <div style="font-size: 0.78rem; opacity: 0.75;"><i class="fa-solid fa-wind"></i> QUALIDADE DO AR</div>
+            <div id="airQuality" style="font-weight: 700; margin-top: 4px;">--</div>
+          </div>
+        </div>
+
+        <div id="weatherForecast" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.9rem;">
+          <strong><i class="fa-solid fa-cloud-sun"></i> Previsão do Tempo:</strong> <span id="forecastSummary">Carregando previsão...</span>
+        </div>
+      </div>
 
       <div class="hero-actions">
         <a href="./planos/index.html" class="btn-cyber btn-glow-blue">
@@ -82,7 +132,7 @@
         </a>
 
         <a href="./servicos/index.html" class="btn-cyber btn-glow-cyan">
-          <i class="fa-solid fa-gears"></i> NOSSOS SERVICOS
+          <i class="fa-solid fa-gears"></i> NOSSOS SERVIÇOS
         </a>
 
         <a href="https://wkbtelecom.centralassinante.com.br/" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-glow-purple">
@@ -100,28 +150,28 @@
   <section class="about-section" id="sobre">
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Nossa Historia</span>
-        <h2 class="section-title">Sobre a WKB Sistemas</h2>
+        <span class="section-subtitle">Nossa História</span>
+        <h2 class="section-title">Sobre a WKB Sistemas e Tecnologia</h2>
       </div>
 
       <div class="about-grid">
         <div class="glass-card about-content" style="padding: 25px;">
           <h3 style="color: #00e5ff; font-size: 1.4rem; margin-bottom: 15px;">Como Surgiu a WKB</h3>
           <p>
-            A <strong>WKB Sistemas e Telecom</strong> nasceu da necessidade de entregar solu&ccedil;&otilde;es reais de conectividade e seguran&ccedil;a em regi&otilde;es que exigem m&aacute;xima estabilidade de rede e infraestrutura robusta.
+            A <strong>WKB Sistemas e Tecnologia</strong> nasceu da necessidade de entregar soluções reais de conectividade e segurança em regiões que exigem máxima estabilidade de rede e infraestrutura robusta.
           </p>
           <p>
-            O que come&ccedil;ou como uma consultoria especializada em engenharia de redes e TI evoluiu para uma empresa completa de tecnologia. Hoje, unimos telecomunica&ccedil;&otilde;es de ponta, monitoramento eletr&ocirc;nico, desenvolvimento de sistemas e projetos de energia solar aut&ocirc;nomos.
+            O que começou como uma consultoria especializada em engenharia de redes e TI evoluiu para uma empresa completa de tecnologia. Hoje, unimos telecomunicações de ponta, monitoramento eletrônico, desenvolvimento de sistemas e projetos de energia solar autônomos.
           </p>
           <p>
-            Nosso compromisso &eacute; manter pessoas e empresas sempre conectadas, protegidas e prontas para as exig&ecirc;ncias do mercado digital moderno.
+            Nosso compromisso é manter pessoas e empresas sempre conectadas, protegidas e prontas para as exigências do mercado digital moderno.
           </p>
         </div>
 
         <div class="stats-grid">
           <div class="glass-card stat-box">
             <div class="stat-number">100%</div>
-            <div class="stat-label">Fibra &Oacute;ptica &amp; Alta Velocidade</div>
+            <div class="stat-label">Fibra Óptica &amp; Alta Velocidade</div>
           </div>
           <div class="glass-card stat-box">
             <div class="stat-number">24/7</div>
@@ -133,7 +183,7 @@
           </div>
           <div class="glass-card stat-box">
             <div class="stat-number">Off-Grid</div>
-            <div class="stat-label">Solu&ccedil;&otilde;es em Energia Solar</div>
+            <div class="stat-label">Soluções em Energia Solar</div>
           </div>
         </div>
       </div>
@@ -143,8 +193,8 @@
   <section class="contact-section" id="contato">
     <div class="container">
       <div class="section-header">
-        <span class="section-subtitle">Atendimento Rapido</span>
-        <h2 class="section-title">Solicite um Orcamento</h2>
+        <span class="section-subtitle">Atendimento Rápido</span>
+        <h2 class="section-title">Solicite um Orçamento</h2>
       </div>
 
       <div class="glass-card contact-box">
@@ -155,17 +205,17 @@
           </div>
 
           <div class="form-group">
-            <label for="servico"><i class="fa-solid fa-list-check"></i> SERVICO DE INTERESSE</label>
+            <label for="servico"><i class="fa-solid fa-list-check"></i> SERVIÇO DE INTERESSE</label>
             <input type="text" id="servico" class="form-control" placeholder="Ex: Internet, CFTV, Energia Solar">
           </div>
 
           <div class="form-group">
             <label for="mensagem"><i class="fa-solid fa-comment-dots"></i> DETALHES</label>
-            <textarea id="mensagem" class="form-control" rows="4" placeholder="Descreva o que voce precisa..."></textarea>
+            <textarea id="mensagem" class="form-control" rows="4" placeholder="Descreva o que você precisa..."></textarea>
           </div>
 
           <button type="submit" class="btn-cyber btn-glow-blue" style="width: 100%;">
-            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> ENVIAR SOLICITAC&Atilde;O VIA WHATSAPP
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> ENVIAR SOLICITAÇÃO VIA WHATSAPP
           </button>
         </form>
       </div>
@@ -175,30 +225,30 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        
+
         <div class="footer-col">
           <span class="logo-wkb">WKB</span>
           <p style="margin-top: 15px;">
-            L&iacute;der em solu&ccedil;&otilde;es de conectividade, infraestrutura de redes, monitoramento eletr&ocirc;nico e sistemas inteligentes.
+            Líder em soluções de conectividade, infraestrutura de redes, monitoramento eletrônico e sistemas inteligentes.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Navegacao</h4>
+          <h4>Navegação</h4>
           <ul>
             <li><a href="./planos/index.html">Planos de Internet</a></li>
-            <li><a href="./servicos/index.html">Servicos Tecnicos</a></li>
+            <li><a href="./servicos/index.html">Serviços Técnicos</a></li>
             <li><a href="#sobre">Sobre a Empresa</a></li>
-            <li><a href="#contato">Solicitar Orcamento</a></li>
+            <li><a href="#contato">Solicitar Orçamento</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Area do Cliente</h4>
+          <h4>Área do Cliente</h4>
           <ul>
-            <li><a href="https://wkbtelecom.centralassinante.com.br/" target="_blank">2a Via de Fatura</a></li>
-            <li><a href="https://wkbtelecom.centralassinante.com.br/" target="_blank">Central do Assinante</a></li>
-            <li><a href="https://www.speedtest.net/" target="_blank">SpeedTest</a></li>
+            <li><a href="https://wkbtelecom.centralassinante.com.br/" target="_blank" rel="noopener noreferrer">2ª Via de Fatura</a></li>
+            <li><a href="https://wkbtelecom.centralassinante.com.br/" target="_blank" rel="noopener noreferrer">Central do Assinante</a></li>
+            <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">SpeedTest</a></li>
           </ul>
         </div>
 
@@ -213,28 +263,28 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 WKB Sistemas e Telecomunicacoes. Todos os direitos reservados.</p>
+        <p>&copy; 2026 WKB Sistemas e Tecnologia. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- WIDGET FLUTUANTE DO WHATSAPP (FECHADO POR PADR�O) -->
+  <!-- WIDGET FLUTUANTE DO WHATSAPP (FECHADO POR PADRÃO) -->
   <div class="wa-widget-container">
     <div id="waChatBox" class="wa-chat-box">
       <div class="wa-chat-header">
         <div class="wa-profile">
           <img src="logo.png" alt="WKB Logo" class="wa-avatar">
           <div class="wa-user-info">
-            <strong>WKB Sistemas &amp; Telecom</strong>
+            <strong>WKB Sistemas e Tecnologia</strong>
             <span id="waStatus">Online</span>
           </div>
         </div>
-        <button id="waCloseBtn" class="wa-close-btn">&times;</button>
+        <button id="waCloseBtn" class="wa-close-btn" aria-label="Fechar chat">&times;</button>
       </div>
 
       <div class="wa-chat-body">
         <div class="wa-msg-bubble">
-          <p>Ol&aacute;! Seja bem-vindo &agrave; WKB Sistemas. &#128075;</p>
+          <p>Olá! Seja bem-vindo à WKB Sistemas e Tecnologia. &#128075;</p>
           <p>Como podemos te ajudar hoje?</p>
           <span class="wa-msg-time">Agora</span>
         </div>
@@ -242,7 +292,7 @@
 
       <div class="wa-chat-footer">
         <input type="text" id="waInputMsg" placeholder="Digite sua mensagem..." class="wa-input">
-        <button id="waSendBtn" class="wa-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        <button id="waSendBtn" class="wa-send-btn" aria-label="Enviar mensagem"><i class="fa-solid fa-paper-plane"></i></button>
       </div>
     </div>
 
