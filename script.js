@@ -223,4 +223,108 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Enter") sendWidgetMessage();
     });
   }
+
+  // 8. Banner de consentimento de cookies
+  const cookieBanner = document.getElementById("cookieBanner");
+  const btnAcceptCookies = document.getElementById("btnAcceptCookies");
+  const btnRejectCookies = document.getElementById("btnRejectCookies");
+
+  const cookieChoice = localStorage.getItem("wkb_cookie_consent");
+  if (!cookieChoice && cookieBanner) {
+    cookieBanner.style.display = "block";
+  }
+
+  if (btnAcceptCookies) {
+    btnAcceptCookies.addEventListener("click", () => {
+      localStorage.setItem("wkb_cookie_consent", "accepted");
+      if (cookieBanner) cookieBanner.style.display = "none";
+    });
+  }
+
+  if (btnRejectCookies) {
+    btnRejectCookies.addEventListener("click", () => {
+      localStorage.setItem("wkb_cookie_consent", "rejected");
+      if (cookieBanner) cookieBanner.style.display = "none";
+    });
+  }
+
+  // 9. Feed automático de notícias de tecnologia (Canaltech via RSS2JSON)
+  const techNewsGrid = document.getElementById("techNewsGrid");
+  const RSS_URL = "https://canaltech.com.br/rss/";
+  const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+  async function loadTechNews() {
+    if (!techNewsGrid) return;
+    try {
+      const res = await fetch(API_URL, { cache: "no-store" });
+      const data = await res.json();
+      if (!data.items || !data.items.length) throw new Error("Sem itens");
+
+      const items = data.items.slice(0, 6);
+      techNewsGrid.innerHTML = items.map((item) => {
+        const pubDate = item.pubDate
+          ? new Date(item.pubDate.replace(" ", "T")).toLocaleString("pt-BR", {
+              dateStyle: "short",
+              timeStyle: "short"
+            })
+          : "";
+        return `
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 18px; text-decoration: none; color: inherit; transition: transform 0.2s ease;">
+            <div>
+              <span style="font-size: 0.72rem; color: #00e5ff; text-transform: uppercase; letter-spacing: 0.5px;">Canaltech</span>
+              <h3 style="font-size: 1rem; margin: 8px 0 10px; line-height: 1.35;">${item.title}</h3>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; opacity: 0.75; margin-top: 8px;">
+              <span>${pubDate}</span>
+              <span style="color: #00e5ff;">Ler <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    } catch {
+      techNewsGrid.innerHTML = `
+        <div class="glass-card" style="padding: 20px;">
+          <p style="margin: 0; opacity: 0.85;">Não foi possível carregar as notícias agora. Acesse diretamente o <a href="https://canaltech.com.br/" target="_blank" rel="noopener noreferrer" style="color: #00e5ff;">Canaltech</a>.</p>
+        </div>
+      `;
+    }
+  }
+  loadTechNews();
+
+  // 10. Verificação de atualização da página a cada 1 minuto (60000 ms)
+  let initialPageHash = null;
+
+  async function hashText(text) {
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) {
+      hash = (hash << 5) - hash + text.charCodeAt(i);
+      hash |= 0;
+    }
+    return hash;
+  }
+
+  async function checkForPageUpdates() {
+    try {
+      const res = await fetch(`${window.location.href.split("#")[0]}?v=${Date.now()}`, {
+        cache: "no-store"
+      });
+      if (!res.ok) return;
+      const html = await res.text();
+      const currentHash = await hashText(html);
+
+      if (initialPageHash === null) {
+        initialPageHash = currentHash;
+      } else if (currentHash !== initialPageHash) {
+        window.location.reload();
+      }
+    } catch {
+      // Ignora erro de rede temporário
+    }
+  }
+
+  checkForPageUpdates();
+  setInterval(() => {
+    checkForPageUpdates();
+    loadTechNews();
+  }, 60000);
 });
